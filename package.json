@@ -1,0 +1,22 @@
+{
+  "name": "codementor",
+  "version": "0.1.0",
+  "description": "GitHub Action open source que revisa PRs en español con reglas locales de accesibilidad y mentoría con Grok (BYOK).",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.cjs",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "esbuild src/index.ts --bundle --platform=node --target=node20 --format=cjs --outfile=dist/index.cjs"
+  },
+  "dependencies": {
+    "@actions/core": "^1.11.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  }
+}

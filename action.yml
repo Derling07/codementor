@@ -1,0 +1,54 @@
+name: 'CodeMentor'
+description: 'Mentor open source de Pull Requests en español con reglas locales de accesibilidad web y Grok (BYOK).'
+author: 'Derling07'
+branding:
+  icon: 'message-square'
+  color: 'blue'
+
+inputs:
+  xai_api_key:
+    description: 'API key de xAI (Grok) guardada en GitHub Secrets (BYOK). Si falta, corre solo reglas locales en modo fail-open.'
+    required: false
+    default: ''
+  github_token:
+    description: 'Token de GitHub con permisos mínimos (contents: read, pull-requests: write).'
+    required: false
+    default: ${{ github.token }}
+  model:
+    description: 'Modelo de xAI a usar (configurable).'
+    required: false
+    default: 'grok-3-mini'
+  max_files:
+    description: 'Máximo de archivos del diff a analizar por corrida.'
+    required: false
+    default: '15'
+  max_diff_chars:
+    description: 'Límite de caracteres del diff enviado a Grok.'
+    required: false
+    default: '24000'
+  max_findings:
+    description: 'Máximo de hallazgos de Grok a mostrar en el comentario.'
+    required: false
+    default: '8'
+  enable_a11y:
+    description: 'Activa las reglas deterministas locales de accesibilidad.'
+    required: false
+    default: 'true'
+  fail_open:
+    description: 'Si Grok falla (429/500/timeout/JSON inválido), no rompe el CI; publica hallazgos locales y nota discreta.'
+    required: false
+    default: 'true'
+
+outputs:
+  findings_count:
+    description: 'Total de hallazgos publicados (locales + Grok).'
+  a11y_count:
+    description: 'Hallazgos detectados por reglas locales.'
+  grok_status:
+    description: 'Estado de la llamada a Grok: ok | skipped | failed_open.'
+  comment_url:
+    description: 'URL del comentario creado o actualizado.'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.cjs'

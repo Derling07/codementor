@@ -1,0 +1,15 @@
+{
+  "emptyList": [],
+  "existingMentorComment": [
+    {
+      "id": 1001,
+      "body": "Comentario normal de un revisor humano.",
+      "html_url": "https://github.com/example/repo/pull/1#issuecomment-1001"
+    },
+    {
+      "id": 1002,
+      "body": "<!-- codementor:review -->\n## CodeMentor · Revisión automática\nVersión anterior.",
+      "html_url": "https://github.com/example/repo/pull/1#issuecomment-1002"
+    }
+  ]
+}

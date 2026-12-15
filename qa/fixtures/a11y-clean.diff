@@ -1,0 +1,39 @@
+diff --git a/index.html b/index.html
+index 1111111..2222222 100644
+--- a/index.html
++++ b/index.html
+@@ -1,3 +1,5 @@
++<html lang="es">
++  <body>
++    <a href="https://example.com" target="_blank" rel="noopener noreferrer">Sitio externo</a>
++  </body>
++</html>
+diff --git a/src/components/CleanCard.tsx b/src/components/CleanCard.tsx
+new file mode 100644
+index 0000000..5555555
+--- /dev/null
++++ b/src/components/CleanCard.tsx
+@@ -0,0 +1,15 @@
++export function CleanCard() {
++  return (
++    <section>
++      <img src="/hero.png" alt="Vista previa del panel" />
++      <button type="button" aria-label="Cerrar menú"><svg viewBox="0 0 16 16"></svg></button>
++      <label htmlFor="email">Correo</label>
++      <input id="email" type="email" />
++      <input type="hidden" name="csrf" value="abc" />
++      <div role="button" tabIndex={0} onClick={() => {}}>Abrir</div>
++      <a href="/contacto">Ir a contacto</a>
++    </section>
++  );
++}
+diff --git a/src/styles/clean.css b/src/styles/clean.css
+new file mode 100644
+index 0000000..6666666
+--- /dev/null
++++ b/src/styles/clean.css
+@@ -0,0 +1,4 @@
++.btn:focus-visible {
++  outline: 2px solid #0ea5e9;
++  outline-offset: 2px;
++}

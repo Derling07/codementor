@@ -1,0 +1,11 @@
+{
+  "id": "chatcmpl-mock-bad",
+  "choices": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": "Claro, aquí tienes tu revisión: {summary: roto, sin comillas"
+      }
+    }
+  ]
+}

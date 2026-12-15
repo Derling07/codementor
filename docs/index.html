@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CodeMentor — Revisor de PRs en español con accesibilidad y Grok BYOK</title>
+    <meta
+      name="description"
+      content="GitHub Action open source que revisa Pull Requests en español, combina reglas locales de accesibilidad web con explicaciones de Grok (BYOK) y cuesta $0 de infraestructura."
+    />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2338bdf8'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-weight='800' font-size='14' fill='%23082f49'%3E%26lt;/%26gt;%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#inicio">
+          <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+          <span class="brand-text">
+            <strong>CodeMentor</strong>
+            <span class="brand-sub">GitHub Action · Open Source</span>
+          </span>
+        </a>
+
+        <nav class="site-nav" aria-label="Navegación principal">
+          <a href="#instalacion">Instalación</a>
+          <a href="#ejemplo">Ejemplo</a>
+          <a href="#opciones">Opciones</a>
+          <a href="#seguridad">Seguridad</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <section id="inicio" class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Open Source · Costo $0 · Grok BYOK</p>
+            <h1>Mentor de Pull Requests en español con foco en accesibilidad web</h1>
+            <p class="lead">
+              Revisa diffs de HTML, CSS, JS, TS y React con reglas locales determinísticas y
+              explicaciones pedagógicas de Grok usando tu propia API key. Publica un único
+              comentario actualizable por PR, sin servidores externos y sin bloquear tu CI.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#instalacion">Instalar en 3 pasos</a>
+              <a class="btn btn-secondary" href="#ejemplo">Ver ejemplo antes y después</a>
+            </div>
+          </div>
+
+          <aside class="hero-specs" aria-label="Características clave">
+            <h2 class="sr-only">Resumen técnico</h2>
+            <ul class="spec-list">
+              <li>
+                <span class="spec-k">Infraestructura</span>
+                <span class="spec-v">$0 · Corre directo en GitHub Actions</span>
+              </li>
+              <li>
+                <span class="spec-k">Modelo BYOK</span>
+                <span class="spec-v">Tu propia <code>XAI_API_KEY</code> en Secrets</span>
+              </li>
+              <li>
+                <span class="spec-k">Sin spam</span>
+                <span class="spec-v">1 comentario idempotente por PR</span>
+              </li>
+              <li>
+                <span class="spec-k">Resiliencia</span>
+                <span class="spec-v"><code>fail-open</code> ante 429, 500 o timeout</span>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <section id="instalacion" class="section">
+        <div class="container">
+          <div class="section-head">
+            <p class="section-kicker">Paso a paso</p>
+            <h2>Instalación en 3 pasos</h2>
+            <p class="section-desc">
+              Funciona en cualquier repositorio con GitHub Actions. No necesitás servidor, base de
+              datos ni cuenta externa adicional.
+            </p>
+          </div>
+
+          <ol class="steps-grid">
+            <li class="step-card">
+              <span class="step-num" aria-hidden="true">1</span>
+              <h3>Agregá tu clave de xAI</h3>
+              <p>
+                En tu repositorio abrí
+                <strong>Settings → Secrets and variables → Actions → New repository secret</strong>
+                y creá <code>XAI_API_KEY</code> con tu clave personal de xAI.
+              </p>
+            </li>
+
+            <li class="step-card step-card-wide">
+              <div class="step-header">
+                <span class="step-num" aria-hidden="true">2</span>
+                <div>
+                  <h3>Creá el archivo de workflow</h3>
+                  <p>
+                    Guardá este YAML en <code>.github/workflows/codementor.yml</code>. Usa
+                    <code>pull_request</code> y permisos mínimos para proteger tus secrets.
+                  </p>
+                </div>
+              </div>
+
+              <div class="code-shell">
+                <div class="code-bar">
+                  <span class="code-filename">.github/workflows/codementor.yml</span>
+                  <button
+                    type="button"
+                    class="copy-btn"
+                    id="copy-yaml-btn"
+                    data-copy-target="workflow-yaml"
+                    aria-describedby="copy-status"
+                  >
+                    Copiar YAML
+                  </button>
+                </div>
+                <pre tabindex="0"><code id="workflow-yaml">name: CodeMentor
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Revisar PR con CodeMentor
+        uses: Derling07/codementor@v0.1.0
+        with:
+          xai_api_key: ${{ secrets.XAI_API_KEY }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}</code></pre>
+                <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+              </div>
+            </li>
+
+            <li class="step-card">
+              <span class="step-num" aria-hidden="true">3</span>
+              <h3>Abrí un Pull Request</h3>
+              <p>
+                En cada PR con cambios web verás un solo comentario en español con hallazgos de
+                accesibilidad y pasos claros. Si hacés otro push, el bot actualiza el mismo
+                comentario.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="ejemplo" class="section section-alt">
+        <div class="container">
+          <div class="section-head">
+            <p class="section-kicker">Ejemplo real</p>
+            <h2>Antes, comentario del bot y después</h2>
+            <p class="section-desc">
+              Así se ve la revisión sobre un componente React típico con tres problemas frecuentes
+              de accesibilidad.
+            </p>
+          </div>
+
+          <div class="compare-grid">
+            <article class="code-panel panel-before" aria-labelledby="titulo-antes">
+              <div class="panel-top">
+                <span class="badge badge-warn">Antes · Diff del PR</span>
+                <h3 id="titulo-antes" class="panel-file">src/components/SubscribeForm.jsx</h3>
+              </div>
+              <pre tabindex="0"><code><span class="diff-add">+ export function SubscribeForm({ onSubmit }) {</span>
+<span class="diff-add">+   return (</span>
+<span class="diff-add">+     &lt;form onSubmit={onSubmit}&gt;</span>
+<span class="diff-add">+       &lt;img src="/logo.svg" /&gt;</span>
+<span class="diff-add">+       &lt;input type="email" placeholder="Tu correo" /&gt;</span>
+<span class="diff-add">+       &lt;div className="btn" onClick={onSubmit}&gt;</span>
+<span class="diff-add">+         Suscribirme</span>
+<span class="diff-add">+       &lt;/div&gt;</span>
+<span class="diff-add">+     &lt;/form&gt;</span>
+<span class="diff-add">+   );</span>
+<span class="diff-add">+ }</span></code></pre>
+            </article>
+
+            <article class="code-panel panel-after" aria-labelledby="titulo-despues">
+              <div class="panel-top">
+                <span class="badge badge-ok">Después · Corregido</span>
+                <h3 id="titulo-despues" class="panel-file">src/components/SubscribeForm.jsx</h3>
+              </div>
+              <pre tabindex="0"><code><span class="diff-ctx">  export function SubscribeForm({ onSubmit }) {</span>
+<span class="diff-ctx">    return (</span>
+<span class="diff-ctx">      &lt;form onSubmit={onSubmit}&gt;</span>
+<span class="diff-ok">+       &lt;img src="/logo.svg" alt="Logo del proyecto" /&gt;</span>
+<span class="diff-ok">+       &lt;label htmlFor="email"&gt;Correo electrónico&lt;/label&gt;</span>
+<span class="diff-ok">+       &lt;input id="email" type="email" required /&gt;</span>
+<span class="diff-ok">+       &lt;button type="submit" className="btn"&gt;</span>
+<span class="diff-ok">+         Suscribirme</span>
+<span class="diff-ok">+       &lt;/button&gt;</span>
+<span class="diff-ctx">      &lt;/form&gt;</span>
+<span class="diff-ctx">    );</span>
+<span class="diff-ctx">  }</span></code></pre>
+            </article>
+          </div>
+
+          <article class="gh-comment" aria-labelledby="titulo-comentario">
+            <header class="gh-comment-head">
+              <div class="gh-author">
+                <span class="gh-avatar" aria-hidden="true">PM</span>
+                <div>
+                  <h3 id="titulo-comentario" class="gh-name">
+                    codementor <span class="gh-bot-pill">bot</span>
+                  </h3>
+                  <p class="gh-meta">Comentó en este Pull Request · Comentario único actualizable</p>
+                </div>
+              </div>
+              <span class="badge badge-info">3 hallazgos de accesibilidad</span>
+            </header>
+
+            <div class="gh-comment-body">
+              <p class="gh-summary">
+                <strong>Resumen:</strong> Buen avance en <code>SubscribeForm.jsx</code>. Detecté
+                3 detalles de accesibilidad que conviene corregir antes de fusionar para que el
+                formulario funcione con teclado y lectores de pantalla.
+              </p>
+
+              <ul class="finding-list">
+                <li class="finding-item">
+                  <div class="finding-top">
+                    <span class="rule-tag">A11Y-01 · error</span>
+                    <span class="finding-loc">src/components/SubscribeForm.jsx · línea 4</span>
+                  </div>
+                  <p>
+                    <strong>Por qué importa:</strong> Una imagen sin atributo <code>alt</code>
+                    hace que los lectores de pantalla lean la ruta del archivo o la omitan sin
+                    contexto.
+                  </p>
+                  <p>
+                    <strong>Cómo arreglarlo:</strong> Agregá un <code>alt</code> descriptivo (o
+                    <code>alt=""</code> si la imagen es puramente decorativa).
+                  </p>
+                </li>
+
+                <li class="finding-item">
+                  <div class="finding-top">
+                    <span class="rule-tag">A11Y-03 · warning</span>
+                    <span class="finding-loc">src/components/SubscribeForm.jsx · línea 5</span>
+                  </div>
+                  <p>
+                    <strong>Por qué importa:</strong> El <code>placeholder</code> desaparece al
+                    escribir y no reemplaza a una etiqueta accesible asociada al campo.
+                  </p>
+                  <p>
+                    <strong>Cómo arreglarlo:</strong> Asociá un <code>&lt;label htmlFor="email"&gt;</code>
+                    al <code>&lt;input id="email"&gt;</code>.
+                  </p>
+                </li>
+
+                <li class="finding-item">
+                  <div class="finding-top">
+                    <span class="rule-tag">A11Y-04 · warning</span>
+                    <span class="finding-loc">src/components/SubscribeForm.jsx · línea 6</span>
+                  </div>
+                  <p>
+                    <strong>Por qué importa:</strong> Un <code>&lt;div onClick&gt;</code> no
+                    recibe foco con <kbd>Tab</kbd> ni se activa con <kbd>Enter</kbd> o
+                    <kbd>Espacio</kbd> de forma nativa.
+                  </p>
+                  <p>
+                    <strong>Cómo arreglarlo:</strong> Usá <code>&lt;button type="submit"&gt;</code>
+                    para aprovechar el comportamiento nativo del formulario.
+                  </p>
+                </li>
+              </ul>
+
+              <p class="gh-footnote">
+                Generado con reglas locales de accesibilidad + Grok (BYOK). Este comentario se
+                actualiza automáticamente en el siguiente push.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="opciones" class="section">
+        <div class="container">
+          <div class="section-head">
+            <p class="section-kicker">Referencia</p>
+            <h2>Opciones mínimas de la Action</h2>
+            <p class="section-desc">
+              Configuración base prevista para <code>v0.1.0</code>. Los valores por defecto buscan
+              proteger tus créditos de API y evitar ruido en PRs grandes.
+            </p>
+          </div>
+
+          <div
+            class="table-wrap"
+            tabindex="0"
+            role="region"
+            aria-label="Tabla de opciones configurables de CodeMentor"
+          >
+            <table class="options-table">
+              <thead>
+                <tr>
+                  <th scope="col">Input</th>
+                  <th scope="col">Requerido</th>
+                  <th scope="col">Valor por defecto</th>
+                  <th scope="col">Descripción</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>xai_api_key</code></td>
+                  <td>No* (BYOK)</td>
+                  <td><code>""</code></td>
+                  <td>
+                    API key de xAI desde <code>${{ secrets.XAI_API_KEY }}</code>. *Si falta (p. ej.
+                    PR desde fork), corre solo reglas locales en modo <code>fail-open</code>.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>github_token</code></td>
+                  <td>No</td>
+                  <td><code>${{ github.token }}</code></td>
+                  <td>Token de GitHub con permisos mínimos para leer el diff y actualizar el comentario.</td>
+                </tr>
+                <tr>
+                  <td><code>model</code></td>
+                  <td>No</td>
+                  <td><code>grok-3-mini</code></td>
+                  <td>Modelo de xAI configurable para las explicaciones pedagógicas en español.</td>
+                </tr>
+                <tr>
+                  <td><code>max_files</code></td>
+                  <td>No</td>
+                  <td><code>15</code></td>
+                  <td>Máximo de archivos del diff analizados por corrida (lockfiles y binarios se ignoran).</td>
+                </tr>
+                <tr>
+                  <td><code>max_diff_chars</code></td>
+                  <td>No</td>
+                  <td><code>24000</code></td>
+                  <td>Límite de caracteres del diff enviados a Grok para cuidar consumo y latencia.</td>
+                </tr>
+                <tr>
+                  <td><code>max_findings</code></td>
+                  <td>No</td>
+                  <td><code>8</code></td>
+                  <td>Máximo de hallazgos de Grok a mostrar en el comentario.</td>
+                </tr>
+                <tr>
+                  <td><code>enable_a11y</code></td>
+                  <td>No</td>
+                  <td><code>true</code></td>
+                  <td>Activa las 10 reglas deterministas locales de accesibilidad (<code>A11Y-01</code> a <code>A11Y-10</code>).</td>
+                </tr>
+                <tr>
+                  <td><code>fail_open</code></td>
+                  <td>No</td>
+                  <td><code>true</code></td>
+                  <td>
+                    Si Grok devuelve <code>429</code>, <code>500</code>, timeout o JSON inválido, no
+                    rompe el CI: publica hallazgos locales y una nota discreta.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="note-banner">
+            <strong>Sincronizado con <code>action.yml</code> (v0.1.0):</strong> Outputs disponibles:
+            <code>findings_count</code>, <code>a11y_count</code>, <code>grok_status</code> y
+            <code>comment_url</code>.
+          </p>
+        </div>
+      </section>
+
+      <section id="seguridad" class="section section-alt">
+        <div class="container">
+          <div class="section-head">
+            <p class="section-kicker">Diseño seguro</p>
+            <h2>Seguridad y costo $0 desde el día uno</h2>
+          </div>
+
+          <div class="trust-grid">
+            <article class="trust-card">
+              <h3>BYOK sin servidor intermedio</h3>
+              <p>
+                No hay backend propio, ni base de datos, ni telemetría. Tu clave y tu diff nunca
+                pasan por infraestructura de terceros fuera de GitHub Actions y xAI.
+              </p>
+            </article>
+
+            <article class="trust-card">
+              <h3>Seguro frente a PRs de forks</h3>
+              <p>
+                Usá siempre el evento <code>pull_request</code> con permisos mínimos
+                (<code>contents: read</code>, <code>pull-requests: write</code>). Nunca uses
+                <code>pull_request_target</code> haciendo checkout del código del PR.
+              </p>
+            </article>
+
+            <article class="trust-card">
+              <h3>Defensa contra prompt injection</h3>
+              <p>
+                El contenido del diff se trata como dato no confiable, la respuesta del modelo se
+                valida contra un esquema JSON estricto y las claves nunca se imprimen en logs.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>
+          <strong>CodeMentor</strong> · Proyecto open source bajo licencia MIT · Pensado para
+          GitHub Pages o Vercel (plan gratuito, $0).
+        </p>
+        <p class="footer-meta">Sin cookies, sin rastreadores y sin dependencias externas.</p>
+      </div>
+    </footer>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>

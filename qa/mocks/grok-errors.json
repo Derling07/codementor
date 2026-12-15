@@ -1,0 +1,14 @@
+{
+  "rateLimit429": {
+    "status": 429,
+    "body": { "error": { "message": "Rate limit exceeded for key xai-FAKE_TEST_KEY_1234567890abcdef" } }
+  },
+  "serverError500": {
+    "status": 500,
+    "body": { "error": { "message": "Internal server error" } }
+  },
+  "timeout": {
+    "error": "AbortError",
+    "delayMs": 30000
+  }
+}

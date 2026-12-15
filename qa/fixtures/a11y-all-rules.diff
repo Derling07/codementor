@@ -1,0 +1,40 @@
+diff --git a/index.html b/index.html
+index 1111111..2222222 100644
+--- a/index.html
++++ b/index.html
+@@ -1,4 +1,6 @@
+-<html>
+-  <body><img src="/old-banner.png"></body>
++<html>
++  <body>
++    <a href="https://example.com" target="_blank">Sitio externo</a>
++  </body>
+ </html>
+diff --git a/src/components/FormCard.tsx b/src/components/FormCard.tsx
+new file mode 100644
+index 0000000..3333333
+--- /dev/null
++++ b/src/components/FormCard.tsx
+@@ -0,0 +1,18 @@
++export function FormCard() {
++  return (
++    <section>
++      <img src="/hero.png" className="w-full" />
++      <button><svg viewBox="0 0 16 16"></svg></button>
++      <input type="email" placeholder="tu@correo.com" autoFocus />
++      <div onClick={() => console.log('abrir')}>Abrir detalle</div>
++      <a href="#">Ver más</a>
++      <span tabIndex={3}>Atajo</span>
++    </section>
++  );
++}
+diff --git a/src/styles/focus.css b/src/styles/focus.css
+new file mode 100644
+index 0000000..4444444
+--- /dev/null
++++ b/src/styles/focus.css
+@@ -0,0 +1,4 @@
++.btn:focus {
++  outline: none;
++  color: #111;
++}

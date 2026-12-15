@@ -1,0 +1,11 @@
+{
+  "id": "chatcmpl-mock-valid",
+  "choices": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": "{\"summary\":\"Buen avance en FormCard; hay un detalle de accesibilidad y un posible bug de manejo de clic.\",\"positive\":\"El componente es corto y fácil de leer.\",\"findings\":[{\"severity\":\"warning\",\"category\":\"bug\",\"file\":\"src/components/FormCard.tsx\",\"line\":7,\"title\":\"Uso de console.log en producción\",\"why\":\"Dejar logs de depuración en el manejador de clic ensucia la consola del usuario.\",\"suggestion\":\"Reemplaza console.log por la acción real de navegación o un handler recibido por props.\"},{\"severity\":\"error\",\"category\":\"a11y\",\"file\":\"src/components/FormCard.tsx\",\"line\":4,\"title\":\"Imagen sin alt (duplicado de A11Y-01)\",\"why\":\"Duplicado intencional para validar deduplicación contra regla local.\",\"suggestion\":\"Agrega alt.\"},{\"severity\":\"warning\",\"category\":\"security\",\"file\":\"src/no-existe-en-diff.tsx\",\"line\":10,\"title\":\"Hallazgo alucinado fuera del diff\",\"why\":\"Debe ser descartado por schema.ts porque el archivo no está en el diff.\",\"suggestion\":\"Descartar.\"}]}"
+      }
+    }
+  ]
+}
